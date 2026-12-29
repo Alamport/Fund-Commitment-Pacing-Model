@@ -6,7 +6,11 @@ Fund Commitment Pacing Model
 import numpy as np
 import pandas as pd
 import xlsxwriter
-# from IPython.display import display
+
+""" Strategy Header Types """
+BUYOUT = None
+VENTURE_CAPITAL = None
+GROWTH_EQUITY = None
 
 def run_takahashi_alexander_model(
     cap_commitment : float,
@@ -70,7 +74,12 @@ def display(df: pd.DataFrame):
 
 """ parse through the june 2026 washington state investment board to collect information regarding private equity performances """
 def data_collection():
-    pass
+    df = pd.read_excel("Fund Analysis.xlsx")
+
+    cc = 1
+    life = 12   # hard
+    rC 
+
 
 def main():
     # test using baseline parameters
@@ -81,6 +90,9 @@ def main():
     bow = 1.8
     yield_rate = .01
     df = run_takahashi_alexander_model(cap_commitment, life, rate_of_commitment,growth, bow, yield_rate)
+
+    data_collection()
+    return
 
     # to display the df nicely
     print(df)
