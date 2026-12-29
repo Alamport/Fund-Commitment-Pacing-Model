@@ -68,8 +68,12 @@ def display(df: pd.DataFrame):
         worksheet.set_column("A:A", 10)
         worksheet.set_column("B:G", 18, currency_fmt)
 
+""" parse through the june 2026 washington state investment board to collect information regarding private equity performances """
+def data_collection():
+    pass
 
 def main():
+    # test using baseline parameters
     cap_commitment = 10000000
     life = 10
     rate_of_commitment = np.array([0.0, .25, .33, .50, .50, .50, .50, .50, .50, .50, .50])
