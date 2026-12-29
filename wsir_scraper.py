@@ -15,7 +15,7 @@ import time
 START_YEAR = 2000
 END_YEAR = 2026
 
-OUTPUT_FILE = "wsib_historical_reports.csv"
+OUTPUT_FILE = "wsib_historical_reports.xlsx"
 HEADERS = { ""}
 
 BASE_URL = "https://www.sib.wa.gov/docs/reports/quarterly/"
@@ -51,11 +51,11 @@ def generate_quarter_dates(start_year, end_year):
 def date_to_filename(report_date):
     return "ir" + report_date.strftime("%m%d%y" + ".pdf")
 
-def create_csv(checked_reports):
+def create_xlsx(checked_reports):
     df = pd.DataFrame(checked_reports, 
                       columns=["date", "filename", "url", "exists"])
 
-    df.to_csv(OUTPUT_FILE, index=False, encoding="utf-8")
+    df.to_excel(OUTPUT_FILE, sheet_name="wsir_data", index=False)
 
 
 def main():
@@ -83,7 +83,7 @@ def main():
 
         time.sleep(0.5)
 
-    create_csv(checked_reports)
+    create_xlsx(checked_reports)
 
     print("\n------------------------------")
     print("SCRAPING COMPLETE")
